@@ -232,7 +232,7 @@ class Game:
                                  pygame.Rect(bx, by, 60, 12), border_radius=6)
 
             bob = int(math.sin(anim_t * 1.5) * 6)
-            draw_bold(self.screen, "🐸 DOODLE JUMP", 46,
+            draw_bold(self.screen, "DOODLE JUMP", 46,
                       cx, 160 + bob, color=(40, 120, 60))
             draw_bold(self.screen, "DOODLE JUMP", 46,
                       cx + 1, 161 + bob, color=(30, 90, 50))
@@ -240,11 +240,11 @@ class Game:
                       cx, 220, color=DARK_GRAY)
 
             if not in_settings:
-                make_button(self.screen, "▶  Start",
+                make_button(self.screen, "Start",
                             btn_start,   btn_start.collidepoint(mx, my))
-                make_button(self.screen, "⚙  Settings",
+                make_button(self.screen, "Settings",
                             btn_settings, btn_settings.collidepoint(mx, my))
-                make_button(self.screen, "✕  Exit",
+                make_button(self.screen, "Exit",
                             btn_exit,    btn_exit.collidepoint(mx, my))
             else:
                 draw_panel(self.screen, pygame.Rect(cx - 130, 270, 260, 220))
@@ -261,7 +261,7 @@ class Game:
 
             scores = load_scores()
             if scores:
-                draw_text(self.screen, f"🏆  Best: {scores[0]['nickname']}  "
+                draw_text(self.screen, f"Best: {scores[0]['nickname']}  "
                           f"{scores[0]['score']} pts",
                           16, cx, SCREEN_HEIGHT - 24, DARK_GRAY)
 
@@ -326,7 +326,7 @@ class Game:
             draw_text(self.screen, display, 22, box.centerx,
                       box.centery, BLACK)
 
-            make_button(self.screen, "Let's Jump! 🐸",
+            make_button(self.screen, "Let's Jump!",
                         btn_ok, btn_ok.collidepoint(mx, my))
             pygame.display.flip()
 
@@ -507,7 +507,7 @@ class Game:
 
         pill = pygame.Rect(cx - 70, 10, 140, 36)
         draw_panel(self.screen, pill, alpha=170)
-        draw_bold(self.screen, f"⬆  {score}", 22, cx, 28, GOLD)
+        draw_bold(self.screen, f"  {score}", 22, cx, 28, GOLD)
 
         pb_text = f"PB: {max(personal_best, score)}"
         draw_text(self.screen, pb_text, 15, 10, 20, DARK_GRAY, align="left")
@@ -570,11 +570,11 @@ class Game:
             draw_text(self.screen, f"{self.nickname}  —  {score} pts",
                       22, cx, 95, WHITE)
             if rank:
-                medal = "🥇" if rank == 1 else ("🥈" if rank == 2 else
-                                                "🥉" if rank == 3 else f"#{rank}")
+                medal = "1" if rank == 1 else ("2" if rank == 2 else
+                                                "3" if rank == 3 else f"#{rank}")
                 draw_text(self.screen, f"Rank: {medal}", 20, cx, 120, GOLD)
 
-            draw_bold(self.screen, "🏆  Top 10 Leaderboard", 22, cx, 155, GOLD)
+            draw_bold(self.screen, "Top 10 Leaderboard", 22, cx, 155, GOLD)
 
             row_y = 182
             for i, entry in enumerate(leaderboard[:10]):
@@ -593,7 +593,7 @@ class Game:
                           17, cx, row_y, row_col)
                 row_y += 26
 
-            make_button(self.screen, "▶  Play Again",
+            make_button(self.screen, "Play Again",
                         btn_r, btn_r.collidepoint(mx, my))
             pygame.display.flip()
 
